@@ -7,10 +7,10 @@ module "application_gateway" {
   version  = "0.5.3"
   for_each = var.application_gateways
 
-  name                                   = each.value.name
+  name                                   = local.application_gateways_names[each.key]
   location                               = var.location
   parent_id                              = data.azurerm_resource_group.this.id
-  tags                                   = coalesce(each.value.tags, var.tags)
+  tags                                   = local.application_gateways_tags[each.key]
   enable_telemetry                       = coalesce(each.value.enable_telemetry, var.enable_telemetry)
   entra_jwt_validation_configs           = each.value.entra_jwt_validation_configs
   lock                                   = each.value.lock
